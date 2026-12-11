@@ -1,0 +1,683 @@
+{
+ "format": 1,
+ "built": "2026-12-11",
+ "architecture": "structured",
+ "epoch": 34,
+ "loader": "ai.neural.player.NetPlayer",
+ "default": {
+  "series": "newx16",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "kept": "seed 0 of every series; every seed (0 to 4) of the default series",
+ "score": {
+  "unit": "percent of points: a win is 1, a draw 0.5, a loss 0",
+  "interval": "95%, hierarchical paired bootstrap: seeds drawn first, then the pairs (2000 replicates)",
+  "blocks": [
+   {
+    "name": "both_unseen",
+    "pairs": 500,
+    "opponent": "SmartPlayer",
+    "teams": "both teams new to the series"
+   },
+   {
+    "name": "both_familiar",
+    "pairs": 200,
+    "opponent": "SmartPlayer",
+    "teams": "both teams among the series' training teams (the wide pool: a pairing that was not a training game)"
+   },
+   {
+    "name": "foe_unseen",
+    "pairs": 200,
+    "opponent": "SmartPlayer",
+    "teams": "the network holds a training team, the opponent a team new to the series"
+   },
+   {
+    "name": "own_unseen",
+    "pairs": 200,
+    "opponent": "SmartPlayer",
+    "teams": "the network holds a team new to the series, the opponent a training team"
+   },
+   {
+    "name": "new_config",
+    "pairs": 200,
+    "opponent": "SmartPlayer",
+    "teams": "the network holds a team whose six configurations are all new to the series"
+   },
+   {
+    "name": "preset",
+    "pairs": 200,
+    "opponent": "SmartPlayer",
+    "teams": "two of the OU preset teams of the repository, outside what the generator makes"
+   },
+   {
+    "name": "aux_random",
+    "pairs": 100,
+    "opponent": "RandomPlayer",
+    "teams": "the pairs of the primary block"
+   },
+   {
+    "name": "aux_alpha",
+    "pairs": 100,
+    "opponent": "AlphaPlayer",
+    "teams": "the pairs of the primary block"
+   }
+  ],
+  "strategy_ai_samples": 8
+ },
+ "series": [
+  {
+   "name": "t600",
+   "teams": "600 preset teams, paired at random in every game",
+   "data": 1,
+   "step": 4,
+   "games": 12771,
+   "held_out_games": 1277,
+   "decisions": [
+    1175665,
+    1179138,
+    1178130,
+    1180831,
+    1180590
+   ],
+   "agreement_with_the_teacher": 71.98,
+   "primary": {
+    "mean": 39.78,
+    "ci95": [
+     36.72975,
+     43.25025
+    ]
+   },
+   "models": [
+    "t600_s0"
+   ],
+   "scores": {
+    "both_unseen": 39.78,
+    "both_familiar": 42.175000000000004,
+    "foe_unseen": 40.725,
+    "own_unseen": 39.275,
+    "new_config": 35.825,
+    "preset": 36.65,
+    "aux_random": 98.05,
+    "aux_alpha": 88.0
+   }
+  },
+  {
+   "name": "t600x2",
+   "teams": "600 preset teams, paired at random in every game",
+   "data": 2,
+   "step": 4,
+   "games": 25555,
+   "held_out_games": 2556,
+   "decisions": [
+    2358003,
+    2359185,
+    2356022,
+    2357348,
+    2356049
+   ],
+   "agreement_with_the_teacher": 76.48,
+   "primary": {
+    "mean": 44.28,
+    "ci95": [
+     41.27,
+     47.27075
+    ]
+   },
+   "models": [
+    "t600x2_s0"
+   ],
+   "scores": {
+    "both_unseen": 44.28,
+    "both_familiar": 49.425000000000004,
+    "foe_unseen": 44.324999999999996,
+    "own_unseen": 46.2,
+    "new_config": 41.375,
+    "preset": 39.95,
+    "aux_random": 96.75,
+    "aux_alpha": 90.55
+   }
+  },
+  {
+   "name": "t600x4",
+   "teams": "600 preset teams, paired at random in every game",
+   "data": 4,
+   "step": 4,
+   "games": 51304,
+   "held_out_games": 5130,
+   "decisions": [
+    4718813,
+    4720402,
+    4705524,
+    4706707,
+    4711806
+   ],
+   "agreement_with_the_teacher": 80.05,
+   "primary": {
+    "mean": 46.25,
+    "ci95": [
+     43.37,
+     49.22025000000001
+    ]
+   },
+   "models": [
+    "t600x4_s0"
+   ],
+   "scores": {
+    "both_unseen": 46.25,
+    "both_familiar": 49.95,
+    "foe_unseen": 47.5,
+    "own_unseen": 48.65,
+    "new_config": 42.55,
+    "preset": 43.625,
+    "aux_random": 97.35000000000001,
+    "aux_alpha": 90.3
+   }
+  },
+  {
+   "name": "t600x8",
+   "teams": "600 preset teams, paired at random in every game",
+   "data": 8,
+   "step": 5,
+   "games": 102546,
+   "held_out_games": 10255,
+   "decisions": [
+    9421272,
+    9418271,
+    9427581,
+    9426010,
+    9445015
+   ],
+   "agreement_with_the_teacher": 82.62,
+   "primary": {
+    "mean": 48.08,
+    "ci95": [
+     45.00975,
+     51.27075
+    ]
+   },
+   "models": [
+    "t600x8_s0"
+   ],
+   "scores": {
+    "both_unseen": 48.08,
+    "both_familiar": 51.5,
+    "foe_unseen": 47.599999999999994,
+    "own_unseen": 48.15,
+    "new_config": 44.85,
+    "preset": 45.45,
+    "aux_random": 98.1,
+    "aux_alpha": 89.60000000000001
+   }
+  },
+  {
+   "name": "t600x16",
+   "teams": "600 preset teams, paired at random in every game",
+   "data": 16,
+   "step": 5,
+   "games": 204700,
+   "held_out_games": 20470,
+   "decisions": [
+    18864594,
+    18835462,
+    18845961,
+    18839654,
+    18839821
+   ],
+   "agreement_with_the_teacher": 84.29,
+   "primary": {
+    "mean": 48.120000000000005,
+    "ci95": [
+     44.99975,
+     51.29025
+    ]
+   },
+   "models": [
+    "t600x16_s0"
+   ],
+   "scores": {
+    "both_unseen": 48.120000000000005,
+    "both_familiar": 50.475,
+    "foe_unseen": 47.9,
+    "own_unseen": 50.175000000000004,
+    "new_config": 43.425000000000004,
+    "preset": 47.099999999999994,
+    "aux_random": 97.55,
+    "aux_alpha": 91.14999999999999
+   }
+  },
+  {
+   "name": "newx1",
+   "teams": "the wide pool: a new pair of teams in every game",
+   "data": 1,
+   "step": 5,
+   "games": 12710,
+   "held_out_games": 1271,
+   "decisions": [
+    1180908,
+    1177372,
+    1178327,
+    1175277,
+    1173236
+   ],
+   "agreement_with_the_teacher": 71.56,
+   "primary": {
+    "mean": 41.08,
+    "ci95": [
+     37.95,
+     44.10025
+    ]
+   },
+   "models": [
+    "newx1_s0"
+   ],
+   "scores": {
+    "both_unseen": 41.08,
+    "both_familiar": 40.475,
+    "foe_unseen": 44.800000000000004,
+    "own_unseen": 43.45,
+    "preset": 37.425000000000004,
+    "aux_random": 97.5,
+    "aux_alpha": 89.4
+   }
+  },
+  {
+   "name": "newx4",
+   "teams": "the wide pool: a new pair of teams in every game",
+   "data": 4,
+   "step": 5,
+   "games": 50753,
+   "held_out_games": 5075,
+   "decisions": [
+    4707261,
+    4706219,
+    4712701,
+    4714683,
+    4706667
+   ],
+   "agreement_with_the_teacher": 79.73,
+   "primary": {
+    "mean": 46.589999999999996,
+    "ci95": [
+     43.10925,
+     49.91025
+    ]
+   },
+   "models": [
+    "newx4_s0"
+   ],
+   "scores": {
+    "both_unseen": 46.589999999999996,
+    "both_familiar": 47.4,
+    "foe_unseen": 52.900000000000006,
+    "own_unseen": 46.949999999999996,
+    "preset": 45.35,
+    "aux_random": 97.65,
+    "aux_alpha": 90.0
+   }
+  },
+  {
+   "name": "newx16",
+   "teams": "the wide pool: a new pair of teams in every game",
+   "data": 16,
+   "step": 5,
+   "games": 203247,
+   "held_out_games": 20325,
+   "decisions": [
+    18836708,
+    18850062,
+    18865623,
+    18834959,
+    18835003
+   ],
+   "agreement_with_the_teacher": 84.12,
+   "primary": {
+    "mean": 49.5,
+    "ci95": [
+     45.9095,
+     53.070249999999994
+    ]
+   },
+   "models": [
+    "newx16_s0",
+    "newx16_s1",
+    "newx16_s2",
+    "newx16_s3",
+    "newx16_s4"
+   ],
+   "scores": {
+    "both_unseen": 49.5,
+    "both_familiar": 49.8,
+    "foe_unseen": 54.15,
+    "own_unseen": 48.275,
+    "preset": 48.449999999999996,
+    "aux_random": 96.8,
+    "aux_alpha": 90.45
+   }
+  }
+ ],
+ "models": [
+  {
+   "name": "t600_s0",
+   "file": "t600_structured_s0.ep34.pt",
+   "series": "t600",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "t600_structured_s0",
+   "sha256": "6c5207a200db842e1a88cbdd419d71b30ac38b58301033765ac6645cb0f8ee5a",
+   "bytes": 7574135,
+   "parameters": 1884339,
+   "trained": {
+    "games": 12771,
+    "held_out_games": 1277,
+    "decisions": 1175665
+   },
+   "agreement_with_the_teacher": 72.13,
+   "scores": {
+    "both_unseen": 38.35,
+    "both_familiar": 42.875,
+    "foe_unseen": 44.875,
+    "own_unseen": 39.0,
+    "new_config": 33.5,
+    "preset": 34.25,
+    "aux_random": 99.5,
+    "aux_alpha": 89.0
+   }
+  },
+  {
+   "name": "t600x2_s0",
+   "file": "t600x2_structured_s0.ep34.pt",
+   "series": "t600x2",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "t600x2_structured_s0",
+   "sha256": "b2c803644041ba73b3730ee35b9054970cc2f20af2874e1798ffc9b64ddcf474",
+   "bytes": 7574283,
+   "parameters": 1884339,
+   "trained": {
+    "games": 25555,
+    "held_out_games": 2556,
+    "decisions": 2358003
+   },
+   "agreement_with_the_teacher": 76.45,
+   "scores": {
+    "both_unseen": 44.65,
+    "both_familiar": 45.0,
+    "foe_unseen": 43.75,
+    "own_unseen": 46.125,
+    "new_config": 41.0,
+    "preset": 41.375,
+    "aux_random": 98.0,
+    "aux_alpha": 92.0
+   }
+  },
+  {
+   "name": "t600x4_s0",
+   "file": "t600x4_structured_s0.ep34.pt",
+   "series": "t600x4",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "t600x4_structured_s0",
+   "sha256": "0dadfc6d728a26c13100cd8810069fc6a399c95ef9471fec622cf2d65ce4809c",
+   "bytes": 7574283,
+   "parameters": 1884339,
+   "trained": {
+    "games": 51304,
+    "held_out_games": 5130,
+    "decisions": 4718813
+   },
+   "agreement_with_the_teacher": 80.09,
+   "scores": {
+    "both_unseen": 47.15,
+    "both_familiar": 49.25,
+    "foe_unseen": 48.125,
+    "own_unseen": 45.0,
+    "new_config": 42.125,
+    "preset": 45.0,
+    "aux_random": 97.0,
+    "aux_alpha": 90.0
+   }
+  },
+  {
+   "name": "t600x8_s0",
+   "file": "t600x8_structured_s0.ep34.pt",
+   "series": "t600x8",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "t600x8_structured_s0",
+   "sha256": "38aee0bb059eb8d3a0fd7e61319655b442f12d48ac5efa42d167408f0adc8aca",
+   "bytes": 7574475,
+   "parameters": 1884339,
+   "trained": {
+    "games": 102546,
+    "held_out_games": 10255,
+    "decisions": 9421272
+   },
+   "agreement_with_the_teacher": 82.68,
+   "scores": {
+    "both_unseen": 48.7,
+    "both_familiar": 50.875,
+    "foe_unseen": 47.0,
+    "own_unseen": 46.5,
+    "new_config": 42.125,
+    "preset": 46.5,
+    "aux_random": 97.0,
+    "aux_alpha": 88.0
+   }
+  },
+  {
+   "name": "t600x16_s0",
+   "file": "t600x16_structured_s0.ep34.pt",
+   "series": "t600x16",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "t600x16_structured_s0",
+   "sha256": "e7563893098daf7ee78473e42816dfe57cdd7b9da1211be4045d3ebd30129d78",
+   "bytes": 7574485,
+   "parameters": 1884339,
+   "trained": {
+    "games": 204700,
+    "held_out_games": 20470,
+    "decisions": 18864594
+   },
+   "agreement_with_the_teacher": 84.39,
+   "scores": {
+    "both_unseen": 46.55,
+    "both_familiar": 53.375,
+    "foe_unseen": 52.75,
+    "own_unseen": 55.5,
+    "new_config": 44.25,
+    "preset": 49.375,
+    "aux_random": 97.5,
+    "aux_alpha": 90.0
+   }
+  },
+  {
+   "name": "newx1_s0",
+   "file": "newx1_structured_s0.ep34.pt",
+   "series": "newx1",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "new_structured_s0",
+   "sha256": "7ebfdb1cc2fa5ca7797f973f1bb27575b198266d2320d361b1e4550c6e4b083a",
+   "bytes": 7573805,
+   "parameters": 1884339,
+   "trained": {
+    "games": 12710,
+    "held_out_games": 1271,
+    "decisions": 1180908
+   },
+   "agreement_with_the_teacher": 72.42,
+   "scores": {
+    "both_unseen": 42.7,
+    "both_familiar": 44.5,
+    "foe_unseen": 43.0,
+    "own_unseen": 44.5,
+    "preset": 39.75,
+    "aux_random": 97.0,
+    "aux_alpha": 92.5
+   }
+  },
+  {
+   "name": "newx4_s0",
+   "file": "newx4_structured_s0.ep34.pt",
+   "series": "newx4",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "newx4_structured_s0",
+   "sha256": "604ef4d0693d549dd9dce0f95429f48fe5ec0652fda5141b43d3df67b2f6245f",
+   "bytes": 7574401,
+   "parameters": 1884339,
+   "trained": {
+    "games": 50753,
+    "held_out_games": 5075,
+    "decisions": 4707261
+   },
+   "agreement_with_the_teacher": 79.89,
+   "scores": {
+    "both_unseen": 47.45,
+    "both_familiar": 51.5,
+    "foe_unseen": 52.25,
+    "own_unseen": 47.875,
+    "preset": 49.5,
+    "aux_random": 96.25,
+    "aux_alpha": 88.0
+   }
+  },
+  {
+   "name": "newx16_s0",
+   "file": "newx16_structured_s0.ep34.pt",
+   "series": "newx16",
+   "seed": 0,
+   "epoch": 34,
+   "trained_as": "newx16_structured_s0",
+   "sha256": "190b5530b207e351c1e487678fffe1c55554f68e54c0ce7925b29c661f516705",
+   "bytes": 7574411,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18836708
+   },
+   "agreement_with_the_teacher": 84.2,
+   "scores": {
+    "both_unseen": 49.0,
+    "both_familiar": 49.0,
+    "foe_unseen": 51.5,
+    "own_unseen": 52.625,
+    "preset": 46.875,
+    "aux_random": 97.5,
+    "aux_alpha": 90.0
+   }
+  },
+  {
+   "name": "newx16_s1",
+   "file": "newx16_structured_s1.ep34.pt",
+   "series": "newx16",
+   "seed": 1,
+   "epoch": 34,
+   "trained_as": "newx16_structured_s1",
+   "sha256": "b3d1f7bb51f77c0c682eafe988fd7f6485839df32d5b9cf485d1126ddd837e71",
+   "bytes": 7574411,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18850062
+   },
+   "agreement_with_the_teacher": 83.96,
+   "scores": {
+    "both_unseen": 48.4,
+    "both_familiar": 53.25,
+    "foe_unseen": 56.875,
+    "own_unseen": 48.75,
+    "preset": 49.375,
+    "aux_random": 96.0,
+    "aux_alpha": 90.75
+   }
+  },
+  {
+   "name": "newx16_s2",
+   "file": "newx16_structured_s2.ep34.pt",
+   "series": "newx16",
+   "seed": 2,
+   "epoch": 34,
+   "trained_as": "newx16_structured_s2",
+   "sha256": "b055ff4f42bb882ae6346c8cf92366a0f7656d28654a6cbe3c626fe4801eb07e",
+   "bytes": 7574411,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18865623
+   },
+   "agreement_with_the_teacher": 84.03,
+   "scores": {
+    "both_unseen": 49.65,
+    "both_familiar": 51.5,
+    "foe_unseen": 52.375,
+    "own_unseen": 48.375,
+    "preset": 49.125,
+    "aux_random": 99.0,
+    "aux_alpha": 94.0
+   }
+  },
+  {
+   "name": "newx16_s3",
+   "file": "newx16_structured_s3.ep34.pt",
+   "series": "newx16",
+   "seed": 3,
+   "epoch": 34,
+   "trained_as": "newx16_structured_s3",
+   "sha256": "fba4c9011dd2a04038b2899e4fd34d64205eb87c242c9c2c2f32656a7f878b04",
+   "bytes": 7574411,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18834959
+   },
+   "agreement_with_the_teacher": 83.91,
+   "scores": {
+    "both_unseen": 47.9,
+    "both_familiar": 48.625,
+    "foe_unseen": 56.875,
+    "own_unseen": 44.25,
+    "preset": 45.875,
+    "aux_random": 95.5,
+    "aux_alpha": 87.5
+   }
+  },
+  {
+   "name": "newx16_s4",
+   "file": "newx16_structured_s4.ep34.pt",
+   "series": "newx16",
+   "seed": 4,
+   "epoch": 34,
+   "trained_as": "newx16_structured_s4",
+   "sha256": "6b505e2eb7172dd8fcd082499ba0e723e74281258058ac803a5c6fe25c81b0c0",
+   "bytes": 7574475,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18835003
+   },
+   "agreement_with_the_teacher": 84.5,
+   "scores": {
+    "both_unseen": 52.55,
+    "both_familiar": 46.625,
+    "foe_unseen": 53.125,
+    "own_unseen": 47.375,
+    "preset": 51.0,
+    "aux_random": 96.0,
+    "aux_alpha": 90.0
+   }
+  }
+ ]
+}

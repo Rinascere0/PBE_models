@@ -1,0 +1,2 @@
+# Checkpoints are torch files: git must never treat them as text.
+*.pt binary
