@@ -1,6 +1,6 @@
 {
- "format": 1,
- "built": "2026-12-11",
+ "format": 2,
+ "built": "2026-12-12",
  "architecture": "structured",
  "epoch": 34,
  "loader": "ai.neural.player.NetPlayer",
@@ -12,9 +12,10 @@
    2,
    3,
    4
-  ]
+  ],
+  "why": "unchanged: the distilled series does not meet the line written before the games of 6c were played (training plan, PLAN.md section 6c)"
  },
- "kept": "seed 0 of every series; every seed (0 to 4) of the default series",
+ "kept": "seed 0 of every series of the curve; every seed (0 to 4) of newx16 and of the two series of step 6 (distill, value)",
  "score": {
   "unit": "percent of points: a win is 1, a draw 0.5, a loss 0",
   "interval": "95%, hierarchical paired bootstrap: seeds drawn first, then the pairs (2000 replicates)",
@@ -66,6 +67,12 @@
     "pairs": 100,
     "opponent": "AlphaPlayer",
     "teams": "the pairs of the primary block"
+   },
+   {
+    "name": "genius",
+    "pairs": 500,
+    "opponent": "GeniusPlayer",
+    "teams": "the pairs of the primary block; the five characters of the level genius take turns by pair"
    }
   ],
   "strategy_ai_samples": 8
@@ -359,6 +366,127 @@
     "aux_random": 96.8,
     "aux_alpha": 90.45
    }
+  },
+  {
+   "name": "distill",
+   "role": "policy",
+   "step": 6,
+   "stage": "6c",
+   "began_from": "newx16",
+   "epoch": 3,
+   "teams": "the wide pool: a new pair of teams in every game -- the new games as newx16's; the old ones are the first 100,000 games of newx16",
+   "games": 200000,
+   "held_out_games": 20000,
+   "decisions": [
+    18183739,
+    18177028,
+    18148530,
+    18160046,
+    18186303
+   ],
+   "agreement_with_the_labels": 80.84,
+   "primary": {
+    "mean": 52.73,
+    "ci95": [
+     49.13,
+     56.12
+    ]
+   },
+   "agreement_with_the_search_player": {
+    "games": 50145,
+    "decisions": 2148822,
+    "overruled": {
+     "decisions": 718315,
+     "agree": 25.02
+    },
+    "kept": {
+     "decisions": 1430507,
+     "agree": 90.96
+    }
+   },
+   "models": [
+    "distill_s0",
+    "distill_s1",
+    "distill_s2",
+    "distill_s3",
+    "distill_s4"
+   ],
+   "scores": {
+    "both_unseen": 52.73,
+    "genius": 48.13
+   },
+   "reading": {
+    "line": "distilled minus the policy it began from, against the strategy AI: +3.0 or more with the interval off zero; not clearly behind the search player (the interval's lower end above -1.0); not wholly below zero against Genius",
+    "passed": false,
+    "better": false,
+    "minus_began": {
+     "teacher": {
+      "delta": 3.23,
+      "ci95": [
+       0.08,
+       6.33
+      ]
+     },
+     "genius": {
+      "delta": 3.19,
+      "ci95": [
+       0.65,
+       5.48
+      ]
+     }
+    },
+    "minus_search": {
+     "teacher": {
+      "delta": -14.69,
+      "ci95": [
+       -19.01,
+       -10.35
+      ]
+     },
+     "genius": {
+      "delta": -9.32,
+      "ci95": [
+       -12.6,
+       -6.27
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "value",
+   "role": "value",
+   "step": 6,
+   "stage": "6a-1b",
+   "epoch": 1,
+   "kept": "after tenth 5 to 7 of the first epoch: where the value head was best on one half of the held-out games",
+   "teams": "the wide pool: a new pair of teams in every game",
+   "data": 16,
+   "games": 203247,
+   "held_out_games": 20325,
+   "decisions": [
+    18836708,
+    18850062,
+    18865623,
+    18834959,
+    18835003
+   ],
+   "agreement_with_the_teacher": 78.5,
+   "value": {
+    "mse": 0.5685,
+    "reliable_seeds": 5,
+    "seeds": 5,
+    "constant_zero": 0.9444,
+    "games": 10163
+   },
+   "models": [
+    "value_s0",
+    "value_s1",
+    "value_s2",
+    "value_s3",
+    "value_s4"
+   ],
+   "scores": {}
   }
  ],
  "models": [
@@ -678,6 +806,356 @@
     "aux_random": 96.0,
     "aux_alpha": 90.0
    }
+  },
+  {
+   "series": "distill",
+   "role": "policy",
+   "seed": 0,
+   "file": "distill_structured_s0.ep3.pt",
+   "epoch": 3,
+   "sha256": "ae4c0bc4859977361868d5cb99dcbea0ba6b6b6601573f576ff363ed9f62aacd",
+   "bytes": 7563223,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18183739
+   },
+   "name": "distill_s0",
+   "trained_as": "distill_s0",
+   "began_from": "newx16_s0",
+   "agreement_with_the_labels": 81.16,
+   "agreement_with_the_search_player": {
+    "games": 10041,
+    "decisions": 426465,
+    "overruled": {
+     "decisions": 142775,
+     "agree": 23.24
+    },
+    "kept": {
+     "decisions": 283690,
+     "agree": 93.63
+    }
+   },
+   "scores": {
+    "both_unseen": 52.9,
+    "genius": 49.3
+   }
+  },
+  {
+   "series": "distill",
+   "role": "policy",
+   "seed": 1,
+   "file": "distill_structured_s1.ep3.pt",
+   "epoch": 3,
+   "sha256": "1448bbb608bd35c4db794c3e4136689d7c7ef98f7fc5e192fed81147d3d8d087",
+   "bytes": 7563223,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18177028
+   },
+   "name": "distill_s1",
+   "trained_as": "distill_s1",
+   "began_from": "newx16_s1",
+   "agreement_with_the_labels": 80.58,
+   "agreement_with_the_search_player": {
+    "games": 10047,
+    "decisions": 432302,
+    "overruled": {
+     "decisions": 144767,
+     "agree": 24.84
+    },
+    "kept": {
+     "decisions": 287535,
+     "agree": 90.27
+    }
+   },
+   "scores": {
+    "both_unseen": 51.25,
+    "genius": 47.1
+   }
+  },
+  {
+   "series": "distill",
+   "role": "policy",
+   "seed": 2,
+   "file": "distill_structured_s2.ep3.pt",
+   "epoch": 3,
+   "sha256": "ee46ad0be8af4e1267711ac964bbef192081c6bda6da3e8b4cc19924250435d7",
+   "bytes": 7563223,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18148530
+   },
+   "name": "distill_s2",
+   "trained_as": "distill_s2",
+   "began_from": "newx16_s2",
+   "agreement_with_the_labels": 80.88,
+   "agreement_with_the_search_player": {
+    "games": 10000,
+    "decisions": 429507,
+    "overruled": {
+     "decisions": 143094,
+     "agree": 26.55
+    },
+    "kept": {
+     "decisions": 286413,
+     "agree": 90.23
+    }
+   },
+   "scores": {
+    "both_unseen": 50.2,
+    "genius": 48.65
+   }
+  },
+  {
+   "series": "distill",
+   "role": "policy",
+   "seed": 3,
+   "file": "distill_structured_s3.ep3.pt",
+   "epoch": 3,
+   "sha256": "6d9ba4a5a6aee8c5cf2730722c2b6e871f5f0c32bd269ba38032c2e44683295f",
+   "bytes": 7563223,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18160046
+   },
+   "name": "distill_s3",
+   "trained_as": "distill_s3",
+   "began_from": "newx16_s3",
+   "agreement_with_the_labels": 80.59,
+   "agreement_with_the_search_player": {
+    "games": 10068,
+    "decisions": 436024,
+    "overruled": {
+     "decisions": 146206,
+     "agree": 25.88
+    },
+    "kept": {
+     "decisions": 289818,
+     "agree": 90.32
+    }
+   },
+   "scores": {
+    "both_unseen": 55.75,
+    "genius": 49.1
+   }
+  },
+  {
+   "series": "distill",
+   "role": "policy",
+   "seed": 4,
+   "file": "distill_structured_s4.ep3.pt",
+   "epoch": 3,
+   "sha256": "468f67f6423abbed9228ccb35f77f6b095bc58ff50a6f4e2b130c1f3783f5871",
+   "bytes": 7563223,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18186303
+   },
+   "name": "distill_s4",
+   "trained_as": "distill_s4",
+   "began_from": "newx16_s4",
+   "agreement_with_the_labels": 81.0,
+   "agreement_with_the_search_player": {
+    "games": 9989,
+    "decisions": 424524,
+    "overruled": {
+     "decisions": 141473,
+     "agree": 24.57
+    },
+    "kept": {
+     "decisions": 283051,
+     "agree": 90.39
+    }
+   },
+   "scores": {
+    "both_unseen": 53.55,
+    "genius": 46.5
+   }
+  },
+  {
+   "series": "value",
+   "role": "value",
+   "seed": 0,
+   "file": "value_structured_s0.ep1.pt",
+   "epoch": 1,
+   "sha256": "266597d6f474e4452bd6b46a513c7e30e709652da5b6e71414f36d8fd31c4040",
+   "bytes": 7562263,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18836708
+   },
+   "name": "value_s0",
+   "trained_as": "newx16_structured_s0",
+   "agreement_with_the_teacher": 78.55,
+   "value": {
+    "tenth": 6,
+    "mse": 0.5732,
+    "ci95": [
+     0.5589,
+     0.5875
+    ],
+    "constant_zero": 0.9439,
+    "slope": 0.9475,
+    "slope_ci95": [
+     0.933,
+     0.9623
+    ],
+    "right": 0.7765,
+    "games": 10163
+   },
+   "scores": {}
+  },
+  {
+   "series": "value",
+   "role": "value",
+   "seed": 1,
+   "file": "value_structured_s1.ep1.pt",
+   "epoch": 1,
+   "sha256": "24751d24dc1661ec4756aa6ef6fd3acceed08faac0d89a90a24062bd6b781060",
+   "bytes": 7562263,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18850062
+   },
+   "name": "value_s1",
+   "trained_as": "newx16_structured_s1",
+   "agreement_with_the_teacher": 78.43,
+   "value": {
+    "tenth": 6,
+    "mse": 0.5508,
+    "ci95": [
+     0.5376,
+     0.5639
+    ],
+    "constant_zero": 0.9418,
+    "slope": 0.9747,
+    "slope_ci95": [
+     0.9604,
+     0.9883
+    ],
+    "right": 0.7856,
+    "games": 10163
+   },
+   "scores": {}
+  },
+  {
+   "series": "value",
+   "role": "value",
+   "seed": 2,
+   "file": "value_structured_s2.ep1.pt",
+   "epoch": 1,
+   "sha256": "2e8a8f726c1a522aa89dd7f7871ea9b944c04fda5d18257cdb9f2c068b138274",
+   "bytes": 7562263,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18865623
+   },
+   "name": "value_s2",
+   "trained_as": "newx16_structured_s2",
+   "agreement_with_the_teacher": 78.92,
+   "value": {
+    "tenth": 7,
+    "mse": 0.568,
+    "ci95": [
+     0.554,
+     0.5813
+    ],
+    "constant_zero": 0.9442,
+    "slope": 0.9305,
+    "slope_ci95": [
+     0.9155,
+     0.9465
+    ],
+    "right": 0.7811,
+    "games": 10163
+   },
+   "scores": {}
+  },
+  {
+   "series": "value",
+   "role": "value",
+   "seed": 3,
+   "file": "value_structured_s3.ep1.pt",
+   "epoch": 1,
+   "sha256": "13946ca52cbde8eec82745981498140005ae80bd4921747f583c19e42592210e",
+   "bytes": 7562263,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18834959
+   },
+   "name": "value_s3",
+   "trained_as": "newx16_structured_s3",
+   "agreement_with_the_teacher": 77.64,
+   "value": {
+    "tenth": 5,
+    "mse": 0.577,
+    "ci95": [
+     0.5633,
+     0.5907
+    ],
+    "constant_zero": 0.9509,
+    "slope": 0.9832,
+    "slope_ci95": [
+     0.9676,
+     0.9982
+    ],
+    "right": 0.7749,
+    "games": 10163
+   },
+   "scores": {}
+  },
+  {
+   "series": "value",
+   "role": "value",
+   "seed": 4,
+   "file": "value_structured_s4.ep1.pt",
+   "epoch": 1,
+   "sha256": "367c5fde485bd92d4f71f16fd5a0a2e05feebab553de676017d4edb35c7ff9fb",
+   "bytes": 7562263,
+   "parameters": 1884339,
+   "trained": {
+    "games": 203247,
+    "held_out_games": 20325,
+    "decisions": 18835003
+   },
+   "name": "value_s4",
+   "trained_as": "newx16_structured_s4",
+   "agreement_with_the_teacher": 78.94,
+   "value": {
+    "tenth": 7,
+    "mse": 0.5734,
+    "ci95": [
+     0.5596,
+     0.5875
+    ],
+    "constant_zero": 0.941,
+    "slope": 0.9724,
+    "slope_ci95": [
+     0.9575,
+     0.9865
+    ],
+    "right": 0.7749,
+    "games": 10163
+   },
+   "scores": {}
   }
  ]
 }
