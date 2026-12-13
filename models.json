@@ -1,6 +1,6 @@
 {
  "format": 2,
- "built": "2026-12-12",
+ "built": "2026-12-13",
  "architecture": "structured",
  "epoch": 34,
  "loader": "ai.neural.player.NetPlayer",
@@ -13,7 +13,7 @@
    3,
    4
   ],
-  "why": "unchanged: the distilled series does not meet the line written before the games of 6c were played (training plan, PLAN.md section 6c)"
+  "why": "unchanged: the rule written before the games of 6c ties the default to 6c's own three lines, and b2 does not meet them (it is confirmed against its own B0 but stays far behind the search player)"
  },
  "kept": "seed 0 of every series of the curve; every seed (0 to 4) of newx16 and of the two series of step 6 (distill, value)",
  "score": {
@@ -73,6 +73,12 @@
     "pairs": 500,
     "opponent": "GeniusPlayer",
     "teams": "the pairs of the primary block; the five characters of the level genius take turns by pair"
+   },
+   {
+    "name": "b2_confirm",
+    "pairs": 500,
+    "opponent": "SmartPlayer, GeniusPlayer",
+    "teams": "the frozen schedule of the confirmation: 500 pairs, 1,000 teams new to the line (sha256 99ab5ddf0bee460b…), the seats swapped; the five temperaments of the level genius take turns by pair"
    }
   ],
   "strategy_ai_samples": 8
@@ -487,6 +493,153 @@
     "value_s4"
    ],
    "scores": {}
+  },
+  {
+   "name": "b2",
+   "role": "policy",
+   "step": 6,
+   "stage": "B′ (the confirmed recipe: the overruled labels of the loss at 4×)",
+   "began_from": "newx16",
+   "epoch": 3,
+   "teams": "the wide pool: a new pair of teams in every game -- the new games as newx16's; the old ones are the first 100,000 games of newx16",
+   "games": 200000,
+   "held_out_games": 20000,
+   "decisions": [
+    18183739,
+    18177028,
+    18148530,
+    18160046,
+    18186303
+   ],
+   "weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0,
+    "how": "the policy action loss is the weighted mean sum(w * loss) / sum(w); the other losses and the measures are untouched"
+   },
+   "agreement_with_the_labels": 78.59,
+   "agreement_with_the_search_player": {
+    "games": 50145,
+    "decisions": 2148822,
+    "overruled": {
+     "decisions": 718315,
+     "agree": 39.12
+    },
+    "kept": {
+     "decisions": 1430507,
+     "agree": 86.03
+    }
+   },
+   "primary": {
+    "mean": 55.23,
+    "ci95": [
+     51.83,
+     58.56
+    ]
+   },
+   "models": [
+    "b2_s0",
+    "b2_s1",
+    "b2_s2",
+    "b2_s3",
+    "b2_s4"
+   ],
+   "scores": {
+    "both_unseen": 55.23,
+    "genius": 49.19
+   },
+   "screening": {
+    "pairs": 500,
+    "opponent": "SmartPlayer",
+    "nominated": true,
+    "minus_b0": {
+     "teacher": {
+      "delta": 3.64,
+      "ci95": [
+       0.4,
+       6.67
+      ]
+     },
+     "genius": {
+      "delta": 2.51,
+      "ci95": [
+       0.1,
+       4.99
+      ]
+     }
+    },
+    "said": "入围：B2——对策略 AI 相对 B0 +3.64 [+0.40, +6.67]；照方案上独立赛程确认（入围配方、B0、`newx16`、6b 搜索）。"
+   },
+   "confirmation": {
+    "schedule": {
+     "file": "/home/yanjie.shen/workspace/pokemon_experiments/20261211_step6/6c/out/b/confirm_schedule.json",
+     "sha256_prefix": "99ab5ddf0bee460b",
+     "seeds_of_the_draw": {
+      "teams": 20261299,
+      "engine": 20261300
+     },
+     "pairs": 500,
+     "opponent": "SmartPlayer and GeniusPlayer (the five temperaments by pair)"
+    },
+    "minus_b0": {
+     "teacher": {
+      "delta": 3.34,
+      "ci95": [
+       0.4,
+       6.23
+      ]
+     },
+     "genius": {
+      "delta": 1.65,
+      "ci95": [
+       -0.9,
+       4.09
+      ]
+     }
+    },
+    "verdict": "确认线两边都过：**B2 确认**——对策略 AI 相对 B0 +3.34 [+0.40, +6.23]、对 Genius +1.65 [-0.90, +4.09]。"
+   },
+   "reading": {
+    "line": "the screening line: b2 minus B0 against the strategy AI at least +2.0 with the interval off zero, and not wholly below zero against Genius; the confirmation line: at least +2.0 with the lower bound above 0 against the strategy AI, and a point estimate that is not negative with the lower bound above -3.0 against Genius, on the frozen independent schedule",
+    "screening": {
+     "passed": true,
+     "minus_b0": {
+      "teacher": {
+       "delta": 3.64,
+       "ci95": [
+        0.4,
+        6.67
+       ]
+      },
+      "genius": {
+       "delta": 2.51,
+       "ci95": [
+        0.1,
+        4.99
+       ]
+      }
+     }
+    },
+    "passed": true,
+    "minus_search": {
+     "teacher": {
+      "delta": -13.15,
+      "ci95": [
+       -17.06,
+       -9.34
+      ]
+     },
+     "genius": {
+      "delta": -8.54,
+      "ci95": [
+       -12.55,
+       -4.85
+      ]
+     }
+    }
+   }
   }
  ],
  "models": [
@@ -1156,6 +1309,226 @@
     "games": 10163
    },
    "scores": {}
+  },
+  {
+   "series": "b2",
+   "role": "policy",
+   "seed": 0,
+   "file": "b2_structured_s0.ep3.pt",
+   "epoch": 3,
+   "sha256": "c3d5edf1fcd5b30bbd530dc1ff3af58e418de0d4ce8bc0575c4046c200bddcbe",
+   "bytes": 7562391,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18183739
+   },
+   "name": "b2_s0",
+   "trained_as": "b2_s0",
+   "began_from": "newx16_s0",
+   "policy_weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0
+   },
+   "agreement_with_the_labels": 78.79,
+   "agreement_with_the_search_player": {
+    "games": 10041,
+    "decisions": 426465,
+    "overruled": {
+     "decisions": 142775,
+     "agree": 38.68
+    },
+    "kept": {
+     "decisions": 283690,
+     "agree": 87.53
+    }
+   },
+   "scores": {
+    "screening_teacher": 58.3,
+    "screening_genius": 50.6,
+    "confirm_teacher": 54.25,
+    "confirm_genius": 48.95
+   }
+  },
+  {
+   "series": "b2",
+   "role": "policy",
+   "seed": 1,
+   "file": "b2_structured_s1.ep3.pt",
+   "epoch": 3,
+   "sha256": "aa2ede737139df45a75a93001dbc9fb2f1fab267b45bf7631feb9ad7bdd780cb",
+   "bytes": 7562391,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18177028
+   },
+   "name": "b2_s1",
+   "trained_as": "b2_s1",
+   "began_from": "newx16_s1",
+   "policy_weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0
+   },
+   "agreement_with_the_labels": 78.4,
+   "agreement_with_the_search_player": {
+    "games": 10047,
+    "decisions": 432302,
+    "overruled": {
+     "decisions": 144767,
+     "agree": 38.66
+    },
+    "kept": {
+     "decisions": 287535,
+     "agree": 85.51
+    }
+   },
+   "scores": {
+    "screening_teacher": 54.05,
+    "screening_genius": 50.55,
+    "confirm_teacher": 55.4,
+    "confirm_genius": 49.55
+   }
+  },
+  {
+   "series": "b2",
+   "role": "policy",
+   "seed": 2,
+   "file": "b2_structured_s2.ep3.pt",
+   "epoch": 3,
+   "sha256": "a30ceb9fe25b754da704bb5f656ee2b05bf8a31054cdd5073ec72d3a6ad26743",
+   "bytes": 7562391,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18148530
+   },
+   "name": "b2_s2",
+   "trained_as": "b2_s2",
+   "began_from": "newx16_s2",
+   "policy_weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0
+   },
+   "agreement_with_the_labels": 78.63,
+   "agreement_with_the_search_player": {
+    "games": 10000,
+    "decisions": 429507,
+    "overruled": {
+     "decisions": 143094,
+     "agree": 40.11
+    },
+    "kept": {
+     "decisions": 286413,
+     "agree": 85.51
+    }
+   },
+   "scores": {
+    "screening_teacher": 56.3,
+    "screening_genius": 51.05,
+    "confirm_teacher": 53.05,
+    "confirm_genius": 48.2
+   }
+  },
+  {
+   "series": "b2",
+   "role": "policy",
+   "seed": 3,
+   "file": "b2_structured_s3.ep3.pt",
+   "epoch": 3,
+   "sha256": "c1f27dbae91e66e9946ea22c3ddd5d244a37bcd114b82f200aa3665194252923",
+   "bytes": 7562391,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18160046
+   },
+   "name": "b2_s3",
+   "trained_as": "b2_s3",
+   "began_from": "newx16_s3",
+   "policy_weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0
+   },
+   "agreement_with_the_labels": 78.45,
+   "agreement_with_the_search_player": {
+    "games": 10068,
+    "decisions": 436024,
+    "overruled": {
+     "decisions": 146206,
+     "agree": 39.52
+    },
+    "kept": {
+     "decisions": 289818,
+     "agree": 85.81
+    }
+   },
+   "scores": {
+    "screening_teacher": 55.5,
+    "screening_genius": 51.3,
+    "confirm_teacher": 56.55,
+    "confirm_genius": 49.15
+   }
+  },
+  {
+   "series": "b2",
+   "role": "policy",
+   "seed": 4,
+   "file": "b2_structured_s4.ep3.pt",
+   "epoch": 3,
+   "sha256": "badc7dd5368376d3cfce3d4300b5281552814c4770b07f57613792b161a6e953",
+   "bytes": 7562391,
+   "parameters": 1884339,
+   "trained": {
+    "games": 200000,
+    "held_out_games": 20000,
+    "decisions": 18186303
+   },
+   "name": "b2_s4",
+   "trained_as": "b2_s4",
+   "began_from": "newx16_s4",
+   "policy_weights": {
+    "file": "policy_weights_b2.npy",
+    "sha256": "29135e0932e9747d7d17c181af0402bf3e7aab51062a18e97b4057f7d2f0f33b",
+    "rows_at_four": 1401466,
+    "share_at_four": 0.069415,
+    "weight": 4.0
+   },
+   "agreement_with_the_labels": 78.68,
+   "agreement_with_the_search_player": {
+    "games": 9989,
+    "decisions": 424524,
+    "overruled": {
+     "decisions": 141473,
+     "agree": 38.62
+    },
+    "kept": {
+     "decisions": 283051,
+     "agree": 85.82
+    }
+   },
+   "scores": {
+    "screening_teacher": 57.7,
+    "screening_genius": 49.7,
+    "confirm_teacher": 56.9,
+    "confirm_genius": 50.1
+   }
   }
  ]
 }

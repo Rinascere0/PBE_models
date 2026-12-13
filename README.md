@@ -68,7 +68,7 @@ Every network of the curve that is here, with the score of its own on the primar
 | `newx16_s3` | `newx16_structured_s3.ep34.pt` | `fba4c9011dd2a040…` | 83.9% | 47.90 |
 | `newx16_s4` | `newx16_structured_s4.ep34.pt` | `6b505e2eb7172dd8…` | 84.5% | 52.55 |
 
-The ten of step 6.  The five distilled policies (each score is the network's own over the 500 pairs):
+The ten of step 6 (the five of B′ have their own section below).  The five distilled policies (each score is the network's own over the 500 pairs):
 
 | Name | File | SHA-256 | Began from | Both teams unseen | Against Genius | With the labels | With the search player: where it overruled / where it kept |
 |---|---|---|---|---|---|---|---|
@@ -149,3 +149,33 @@ net, meta = Net.load('ai/models/newx16_structured_s3.ep34.pt')       # by path; 
 - `score`: how a score is read, and every block's name, pairs, opponent and teams -- the curve's eight and `genius`.
 - `series[]`: a series' teams, data budget, step of the plan, its games (and those held out), the decisions every seed was trained on, its agreement with the teacher, the primary score with its interval, its mean on every block, and `models`, the names of its networks that are here.  The two of step 6 add `role` (`policy` or `value`), `stage`, `epoch`; `distill` says `began_from`, its agreement with the labels and with the search player, and `reading` (the line, whether it was met, the differences with their intervals); `value` says `kept` and `value` (the error, the slope, the games).
 - `models[]`: name, file, series, seed, epoch, the name the training gave it (`trained_as`), `sha256`, `bytes`, `parameters`, what it was trained on, its agreement with the teacher, and its own score on every block.  Those of step 6 add `role`; a distilled one `began_from`, `agreement_with_the_labels`, `agreement_with_the_search_player`; a value one `value`.
+## The series of B′
+
+With this series the archive holds 27 networks in all.
+
+The recipe the round of B′ confirmed (the plan ``20261212_step6_summary/NEXT_TRAINING_PLAN.md``, section ``B``; the agreements in PLAN.md of the step, “6E 与 B′”): the data, the split, the order, the optimizer, the learning rate and the updates of `%s`, but the policy action loss weighs the confirmed overruled labels -- the decisions where the search player overruled the first choice of its own policy and the stored features cannot even in principle tell the two apart -- at four times the weight (a weighted mean; the other losses and every measure untouched).  The screening nominated it; B1, the search-seat-only labels, did not pass.
+
+| Series | The change | Games | Weights kept | Against the strategy AI (the confirmation schedule) | Against Genius (the confirmation schedule) |
+|---|---|---|---|---|---|
+| `b2` | the confirmed overruled labels of the policy loss ×4 (6.9% of the decisions) | 200,000 (20,000 held out) | after epoch 3 | 55.23 [51.83, 58.56] | 49.19 [46.00, 52.10] |
+
+**The screening** (the development pairs, five seeds × 1,000 games per opponent): b2 minus B0 against the strategy AI **+3.64 [+0.40, +6.67]**, against Genius +2.51 [+0.10, +4.99] -- the line is met and b2 was nominated (B1, the search-seat-only labels, was not: +1.26 [-0.53, +3.18]).
+
+**The confirmation** (the frozen independent schedule, sha256 99ab5ddf0bee460b…, 500 pairs, 1,000 teams new to the line, seeds 20261299/20261300; B2, B0, the bare policy and the search player on the same games): b2 minus B0 against the strategy AI **+3.34 [+0.40, +6.23]** (the line: at least +2.0 with the lower bound above 0 -- met), against Genius **+1.65 [-0.90, +4.09]** (the line: not negative with the lower bound above -3.0 -- met).  **B2 is confirmed.**
+
+For scale: on the same confirmation games the bare policy `newx16` scores 49.84 [46.24, 53.38] against the strategy AI and the search player 68.38 [65.02, 71.57]; b2 minus the search player is -13.15 [-17.06, -9.34] -- the original three lines of 6c are not met, and the default series stays `newx16`.
+
+On the new games held out of the training file b2 chooses what the search player chose in 39.1% of the decisions where it overruled the first choice of its own policy (the same reading of `distill`: 25.0%) and in 86.0% of those where it kept it (91.0%).
+
+The five networks of b2 (the screening and confirmation scores are the network's own seed over the 500 pairs):
+
+| Name | File | SHA-256 | Began from | With the labels | Overruled / kept | Screening (strategy AI / Genius) | Confirmation (strategy AI / Genius) |
+|---|---|---|---|---|---|---|---|
+| `b2_s0` | `b2_structured_s0.ep3.pt` | `c3d5edf1fcd5b30b…` | `newx16_s0` | 78.8% | 38.7% / 87.5% | 58.30 / 50.60 | 54.25 / 48.95 |
+| `b2_s1` | `b2_structured_s1.ep3.pt` | `aa2ede737139df45…` | `newx16_s1` | 78.4% | 38.7% / 85.5% | 54.05 / 50.55 | 55.40 / 49.55 |
+| `b2_s2` | `b2_structured_s2.ep3.pt` | `a30ceb9fe25b754d…` | `newx16_s2` | 78.6% | 40.1% / 85.5% | 56.30 / 51.05 | 53.05 / 48.20 |
+| `b2_s3` | `b2_structured_s3.ep3.pt` | `c1f27dbae91e66e9…` | `newx16_s3` | 78.5% | 39.5% / 85.8% | 55.50 / 51.30 | 56.55 / 49.15 |
+| `b2_s4` | `b2_structured_s4.ep3.pt` | `badc7dd5368376d3…` | `newx16_s4` | 78.7% | 38.6% / 85.8% | 57.70 / 49.70 | 56.90 / 50.10 |
+
+“With the labels” is on the games held out of the training file (the weighted training's own validation); “overruled / kept” is the diagnostic agreement on the same held-out new games, where the search player overruled the first choice of its own policy and where it kept it.
+
