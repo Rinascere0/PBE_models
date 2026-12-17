@@ -109,7 +109,7 @@ The plan's steps, read under what was written before each of them ran:
 - **Step 6a: a value network of its own.**  Trained to the end, the value head does not generalise (it has learnt its training games); stopped early in the first epoch it does.  The five `value` networks were kept after tenth 5 to 7 of the first epoch, where the error on held-out games was lowest: 0.569 on average against 0.944 for a network that always answers 0.
 - **Step 6b: search.**  With the policy proposing its own candidates, the turn replayed in the strategy AI's hypothetical world and the leaves read by `value`, a search player scores 67.42 [64.13, 70.70] against the strategy AI on the pairs of the primary block: +17.92 [+14.81, +21.20] above the bare policy; with the strategy AI's own valuation at the leaves, +8.75 [+5.83, +11.85] above.
 - **Step 6c: distillation.**  Taught the search player's decisions for three epochs, the policies score 52.73 [49.13, 56.12]: +3.23 [+0.08, +6.33] above the `newx16` they began as, -14.69 [-19.01, -10.35] against the search player itself.  Against `GeniusPlayer` they are +3.19 [+0.65, +5.48] above the bare policy; the search player is +12.51 [+9.13, +15.74].
-- **Where the line stands.**  The default series is still `newx16`, which scores 49.50 [45.91, 53.07] on the primary block: the interval holds 50, the network is not apart from its teacher on teams it has not seen.  The distilled series does not meet its line and is kept as the record of the step.
+- **Where the line stands.**  The default series was `newx16` through 2026-12-17 (its rule tied it to 6c's own three lines, which b2 does not meet: b2 minus the search player is -13.15).  On 2026-12-18 the user ruled the archive's best bare policy is what the level `net` plays: **the default series is `b2` now**, the strongest bare policy confirmed on this line (its own confirmation: +3.34 [+0.40, +6.23] over B0 against the strategy AI; the deployment tiers ride it).  `newx16` stays as the record of step 5, and the distilled series as the record of 6c.
 
 ## Using a network
 
@@ -121,7 +121,8 @@ git submodule update --init ai/models        # or clone with --recursive
 
 Then in PBE:
 
-- The computer level `net` plays a network of the default series `newx16`, one of its seeds drawn for every game (as `genius` draws a character); `net-<name>` plays that one, e.g. `net-newx16_s3`: `Game(mode='1p', ai_level='net-newx16_s3')`, or `AI_LEVEL` in `main/game.py`.
+- The computer level `net` plays a network of the default series (`b2` since 2026-12-18), one of its seeds drawn for every game (as `genius` draws a character); `net-<name>` plays that one, e.g. `net-newx16_s3`: `Game(mode='1p', ai_level='net-newx16_s3')`, or `AI_LEVEL` in `session/game.py`.
+- Two more computer levels play the line's confirmed search tiers when the archive is checked out: `search` (the deployment default k4s2_b2) and `qsearch` (the selective 2-ply q2ply), each drawing one `b2_s<k>` + the `value_s<k>` of the same seed for every game (`session/game.py`'s `search_player`).
 - The level is on offer in the set-up dialog, on the desktop and on the page, when the archived networks are checked out.
 - A seat of a recorded game: `net:<name>` (`ai.neural.record.build_seat`).
 - `NetPlayer` takes a name wherever it takes the path of a checkpoint, the variable `POKE_RL_MODEL` included.  A path stays a path.
@@ -163,7 +164,7 @@ The recipe the round of B′ confirmed (the plan ``20261212_step6_summary/NEXT_T
 
 **The confirmation** (the frozen independent schedule, sha256 99ab5ddf0bee460b…, 500 pairs, 1,000 teams new to the line, seeds 20261299/20261300; B2, B0, the bare policy and the search player on the same games): b2 minus B0 against the strategy AI **+3.34 [+0.40, +6.23]** (the line: at least +2.0 with the lower bound above 0 -- met), against Genius **+1.65 [-0.90, +4.09]** (the line: not negative with the lower bound above -3.0 -- met).  **B2 is confirmed.**
 
-For scale: on the same confirmation games the bare policy `newx16` scores 49.84 [46.24, 53.38] against the strategy AI and the search player 68.38 [65.02, 71.57]; b2 minus the search player is -13.15 [-17.06, -9.34] -- the original three lines of 6c are not met, and the default series stays `newx16`.
+For scale: on the same confirmation games the bare policy `newx16` scores 49.84 [46.24, 53.38] against the strategy AI and the search player 68.38 [65.02, 71.57]; b2 minus the search player is -13.15 [-17.06, -9.34] -- the original three lines of 6c are not met, and the default series stayed `newx16` at the time (it is `b2` since 2026-12-18: see "Where the line stands").
 
 On the new games held out of the training file b2 chooses what the search player chose in 39.1% of the decisions where it overruled the first choice of its own policy (the same reading of `distill`: 25.0%) and in 86.0% of those where it kept it (91.0%).
 

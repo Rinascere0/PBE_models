@@ -5,7 +5,7 @@
  "epoch": 34,
  "loader": "ai.neural.player.NetPlayer",
  "default": {
-  "series": "newx16",
+  "series": "b2",
   "seeds": [
    0,
    1,
@@ -13,7 +13,7 @@
    3,
    4
   ],
-  "why": "unchanged: the rule written before the games of 6c ties the default to 6c's own three lines, and b2 does not meet them (it is confirmed against its own B0 but stays far behind the search player)"
+  "why": "2026-12-18: the user's ruling -- the archive's best bare policy is what the level net plays.  b2 is the strongest bare policy confirmed on this line (B2 minus its own B0 +3.34 [+0.40, +6.23] against the strategy AI on the frozen independent schedule; the deployment tiers k4s2_b2 and k2s2_b2 and the high-strength q2ply all ride it).  The rule written before the games of 6c (the default tied to 6c's own three lines, which b2 does not meet) is superseded by that ruling; newx16 stays as the record of step 5."
  },
  "kept": "seed 0 of every series of the curve; every seed (0 to 4) of newx16 and of the two series of step 6 (distill, value)",
  "score": {
